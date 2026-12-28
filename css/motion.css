@@ -1,0 +1,147 @@
+/* ---------------------------------------------------------------
+   Motion. Everything that moves lives here and in js/motion.js.
+   Remove both files' tags from index.html to get the still page.
+---------------------------------------------------------------- */
+
+/* Hero: the sun sinks behind the ridge, the light fades, then it returns */
+.hero{overflow:hidden}
+.scene{position:absolute;z-index:-1;top:0;right:0;width:100%;aspect-ratio:1054/431;background:url(../assets/bg/hero-sky.webp) center/100% 100%}
+.sky{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 48%,77.6% 47.6%,72.1% 47.4%,67.2% 47.1%,65.5% 47.8%,63.6% 48.7%,61.3% 48.8%,60.2% 48.2%,58.8% 48.2%,57.1% 48.55%,55.6% 48.4%,54.1% 48.9%,49% 48.8%,42% 49.5%,0 50%)}
+.sun{position:absolute;will-change:transform;left:57.16%;top:44.3%;width:26%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle,#fffef6 0 6.6%,#fff6c4e6 8.4%,#ffe07a99 14%,#ffce5a4d 27%,#ffc04a1f 45%,#ffb84000 70%);animation:sunset 44s ease-in-out infinite}
+.dusk{position:absolute;inset:0;background:linear-gradient(#6d4a86,#c4603f 48%,#4a3550 62%,#2d2740);mix-blend-mode:multiply;opacity:0;
+  -webkit-mask:linear-gradient(90deg,#0000 38%,#000 68%);mask:linear-gradient(90deg,#0000 38%,#000 68%);animation:dusk 44s ease-in-out infinite}
+@keyframes sunset{0%,4%{transform:none}46%,60%{transform:translateY(24%)}98%,100%{transform:none}}
+@keyframes dusk{0%,8%{opacity:0}50%,60%{opacity:.5}96%,100%{opacity:0}}
+.hero.away :is(.sun,.dusk){animation-play-state:paused}
+
+/* Hero: headline types itself in */
+.js .hero h1:not(.ready){visibility:hidden;animation:show 0s 4s forwards}
+@keyframes show{to{visibility:visible}}
+.hero h1{position:relative}
+.hero h1 .ch{opacity:0;animation:type .32s ease-out forwards;animation-delay:calc(var(--n)*62ms + .3s)}
+@keyframes type{to{opacity:1}}
+.caret{position:absolute;left:0;top:0;width:.35rem;height:5rem;border-radius:.2rem;background:var(--forest);transition:transform .09s linear,opacity .5s}
+.caret.idle{animation:blink .9s steps(2,jump-none) infinite}
+.caret.gone{opacity:0;animation:none}
+@keyframes blink{from{opacity:1}to{opacity:0}}
+
+/* Menu: liquid glass that glides to the active or hovered item */
+#nav{isolation:isolate}
+@media (min-width:961px){#nav{position:relative}}
+.glide{position:absolute;z-index:-1;top:50%;height:3.6rem;margin-top:-1.8rem;border-radius:1.8rem;opacity:0;pointer-events:none;
+  background:linear-gradient(180deg,#ffffffd9,#ffffff40 45%,#dbe6b859 75%,#ffffffa6);
+  border:.1rem solid #ffffffd9;
+  box-shadow:0 .5rem 1.4rem #48562126,0 .1rem .3rem #48562133,inset 0 .2rem .3rem #fff,inset 0 -.3rem .6rem #a9bd6a59,inset .3rem 0 .5rem #ffffffb3,inset -.3rem 0 .5rem #c9d69a4d;
+  -webkit-backdrop-filter:blur(.5rem) saturate(1.7);backdrop-filter:blur(.5rem) saturate(1.7)}
+.glide::before{content:"";position:absolute;left:12%;right:12%;top:.25rem;height:.9rem;border-radius:1rem;background:linear-gradient(#fff,#fff0);opacity:.9}
+.glide.on{opacity:1;transition:left .55s cubic-bezier(.3,1.35,.5,1),right .3s cubic-bezier(.3,.9,.4,1),opacity .3s}
+.glide.on.back{transition:left .3s cubic-bezier(.3,.9,.4,1),right .55s cubic-bezier(.3,1.35,.5,1),opacity .3s}
+
+/* Top Work With Me: always pulsing */
+#nav .btn{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%{scale:1;box-shadow:0 0 0 0 #7f9a3299}50%{scale:1.045}80%,100%{scale:1;box-shadow:0 0 0 1.1rem #7f9a3200}}
+
+/* Buttons */
+.btn,.join a{position:relative;overflow:hidden}
+.btn::after,.join a::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:45%;background:linear-gradient(100deg,#fff0,#ffffff73,#fff0);transform:skewX(-20deg);pointer-events:none}
+.btn .arr,.btn .chev{transition:translate .25s cubic-bezier(.3,1.6,.5,1)}
+.btn:active,.join a:active,.nav-btn:active{scale:.95}
+.nav-btn{transition:background .2s,scale .2s}
+
+/* Icon moves */
+@keyframes i-beat{0%,100%{scale:1}20%{scale:1.25}40%{scale:.95}60%{scale:1.18}80%{scale:.98}}
+@keyframes i-hop{0%,100%{translate:0;scale:1}30%{translate:0 -14%;scale:1.05}55%{translate:0 3%;scale:1.04 .95}75%{translate:0 -5%}}
+@keyframes i-sway{0%,100%{rotate:0deg}20%{rotate:-11deg}45%{rotate:9deg}70%{rotate:-5deg}85%{rotate:3deg}}
+@keyframes i-rain{0%,100%{translate:0}25%{translate:-6% 0}50%{translate:6% 5%}75%{translate:-3% 2%}}
+@keyframes i-bloom{0%{scale:1}35%{scale:.72}70%{scale:1.2}100%{scale:1}}
+@keyframes i-wiggle{0%,100%{rotate:0deg;scale:1}25%{rotate:-8deg;scale:1.1}50%{rotate:7deg;scale:1.1}75%{rotate:-4deg;scale:1.05}}
+@keyframes i-flash{0%,40%,100%{filter:none;scale:1}20%,65%{filter:drop-shadow(0 0 .5rem #fffbd0) drop-shadow(0 0 .2rem #fff);scale:1.14}}
+@keyframes i-flip{0%{transform:perspective(30rem) rotateY(0)}100%{transform:perspective(30rem) rotateY(360deg)}}
+@keyframes i-pop{0%,100%{scale:1}40%{scale:1.24}65%{scale:.94}}
+@keyframes i-ring{0%,100%{rotate:0deg}15%,45%,75%{rotate:-14deg}30%,60%,90%{rotate:14deg}}
+.fx-sway,.fx-bloom{transform-origin:50% 95%}
+.disc,.tile,.ring,.badge,.dot{transition:box-shadow .3s,filter .3s,background-color .3s}
+.play-once .i,.i.play-once{animation-duration:.9s;animation-timing-function:ease-in-out}
+.play-once.fx-beat{animation-name:i-beat}.play-once.fx-hop{animation-name:i-hop}.play-once.fx-sway{animation-name:i-sway}.play-once.fx-rain{animation-name:i-rain}
+.play-once.fx-bloom{animation-name:i-bloom}.play-once.fx-wiggle{animation-name:i-wiggle}.play-once.fx-flash{animation-name:i-flash}.play-once.fx-flip{animation-name:i-flip}
+.play-once.fx-pop{animation-name:i-pop}.play-once.fx-ring{animation-name:i-ring}
+
+@media (hover:hover){
+  .btn:hover::after,.join a:hover::after{left:125%;transition:left .65s ease-out}
+  .btn:hover{box-shadow:0 .6rem 1.6rem #2a350f40}
+  .btn:hover :is(.arr,.chev){translate:.4rem 0}
+  .nav-btn:hover{scale:1.12}
+  .eyebrow::before{transition:scale .35s cubic-bezier(.3,1.6,.5,1)}
+  section:hover .eyebrow::before{scale:1.5 1.25}
+
+  /* Cards lean toward the pointer (js/motion.js sets --rx and --ry) */
+  .lean{transition:transform .22s ease-out,border-color .25s,box-shadow .25s!important}
+  .lean:hover{transform:perspective(70rem) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-.4rem)}
+
+  /* Highlight behind the icon */
+  .cards a:hover .disc{background:#46561f;color:#cfe67c;box-shadow:0 0 0 .5rem #93a54326,0 0 2.4rem #a9c84a66}
+  .quotes li:hover .disc{box-shadow:0 0 0 .5rem #ffffff80,0 0 2.4rem #6fa51c99;filter:brightness(1.2)}
+  .help li:hover .tile{box-shadow:0 0 2rem #b5d02459;filter:brightness(1.35)}
+  .support li:hover .disc{box-shadow:0 0 0 .5rem #c3d66f33,0 0 2.4rem #c3d66f80;background:#d9ec85}
+  .why li:hover .ring{background:#a9c84a26;box-shadow:0 0 0 .5rem #a9c84a1f,0 0 2.6rem #a9c84a73}
+  .books li:hover .disc{box-shadow:0 0 0 .4rem #ffffff40,0 0 2rem #fff3b8b3;background:#fffbe0}
+  .body li:hover .tile{box-shadow:0 0 2rem #a9c84a80;filter:brightness(1.2)}
+  .reach a:hover .dot,.card h2:hover .badge,.feature h3:hover .badge,.classes h3:hover .badge{box-shadow:0 0 1.8rem #8bbf3a99;filter:brightness(1.15)}
+  .who li::before{transition:scale .4s cubic-bezier(.3,1.6,.5,1),background-color .3s}
+  .who li:hover::before{scale:1.14;background:#b9d67c}
+  .pillars li,.support li{transition:background-color .3s,border-color .3s,box-shadow .3s}
+  .pillars li:hover{background:#93a5432e;border-color:#c3d66f}
+  .pillars .i,.site-footer h2 .i,.social .i,.leafline svg{transition:color .3s,filter .3s}
+  .pillars li:hover .i,.social a:hover .i,.site-footer h2:hover .i{color:#d4e97e;filter:drop-shadow(0 0 .8rem #a9c84a)}
+  form label{transition:border-color .2s,box-shadow .2s}
+  form label:hover{border-color:#7fa83a}form label:hover .i{color:#3f8010}
+
+  :is(.cards a,.quotes li,.help li,.who li,.support li,.why li,.books li,.pillars li,.body li,.reach a,.social a,.join,form label,.cols h2,.card h2,.feature h3,.classes h3):hover .i{animation-duration:.9s;animation-timing-function:ease-in-out}
+  :is(.cards a,.quotes li,.why li,.pillars li):hover .i{animation-iteration-count:infinite;animation-duration:1.3s}
+  :hover>.fx-beat,:hover>*>.fx-beat{animation-name:i-beat}
+  :hover>.fx-hop,:hover>*>.fx-hop{animation-name:i-hop}
+  :hover>.fx-sway,:hover>*>.fx-sway{animation-name:i-sway}
+  :hover>.fx-rain,:hover>*>.fx-rain{animation-name:i-rain}
+  :hover>.fx-bloom,:hover>*>.fx-bloom{animation-name:i-bloom}
+  :hover>.fx-wiggle,:hover>*>.fx-wiggle{animation-name:i-wiggle}
+  :hover>.fx-flash,:hover>*>.fx-flash{animation-name:i-flash}
+  :hover>.fx-flip,:hover>*>.fx-flip{animation-name:i-flip}
+  :hover>.fx-pop,:hover>*>.fx-pop{animation-name:i-pop}
+  :hover>.fx-ring,:hover>*>.fx-ring{animation-name:i-ring}
+
+  /* Section touches */
+  .portrait,.contact .side img{transition:transform .35s ease-out}
+  .about:hover .portrait,.contact:hover .side img{transform:translate(calc(var(--px,0)*.9rem),calc(var(--py,0)*.7rem))}
+  .brings:hover .leafline svg{animation:i-sway 1.4s ease-in-out}
+  .quotes li::before{transition:scale .35s cubic-bezier(.3,1.6,.5,1)}
+  .quotes li:hover::before{scale:1.12}
+  .support li:hover{box-shadow:0 0 2.4rem #c3d66f33}
+  .stars{transition:scale .3s cubic-bezier(.3,1.6,.5,1),text-shadow .3s}
+  .track figure:hover .stars{scale:1.1;text-shadow:0 0 1.2rem #ffc94d}
+  .track figure:hover{box-shadow:0 1rem 2.4rem #6d9a2c33}
+  .track figure img{transition:scale .3s}
+  .track figure:hover img{scale:1.05}
+  .tabs button{transition:border-color .2s,transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+  .tabs button:hover{transform:translateY(-.5rem);box-shadow:0 1rem 2rem #5f7d1726}
+  .thumb img,.player .video>img{transition:scale .5s ease-out}
+  .video:hover .thumb img,.player .video:hover>img{scale:1.07}
+  .player .video{overflow:hidden}
+  .books li:hover{box-shadow:0 1.6rem 3rem #0006}
+  .body li p{transition:translate .25s ease-out,border-color .25s}
+  .body li:hover p{translate:.6rem 0;border-color:#c3d66f}
+  .cols nav a{transition:translate .2s ease-out,color .2s}
+  .cols nav a:hover{translate:.6rem 0}
+}
+
+@media (max-width:960px){
+  .glide{display:none}
+  .scene{top:auto;bottom:0;width:auto;height:32rem;-webkit-mask:linear-gradient(#0000,#000 30%);mask:linear-gradient(#0000,#000 30%)}
+  .caret{height:3.6rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  .js .hero h1:not(.ready){visibility:visible}
+  .lean:hover,.about:hover .portrait,.contact:hover .side img{transform:none!important}
+}
