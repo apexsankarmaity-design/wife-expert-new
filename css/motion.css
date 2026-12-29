@@ -5,7 +5,7 @@
 
 /* Hero: the sun sinks behind the ridge, the light fades, then it returns */
 .hero{overflow:hidden}
-.scene{position:absolute;z-index:-1;top:0;right:0;width:100%;aspect-ratio:1054/431;background:url(../assets/bg/hero-sky.webp) center/100% 100%}
+.scene{position:absolute;z-index:-1;top:0;right:0;width:100%;aspect-ratio:1054/431;background:url(../assets/bg/Contemplative_women.png) center/100% 100%}
 .sky{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 48%,77.6% 47.6%,72.1% 47.4%,67.2% 47.1%,65.5% 47.8%,63.6% 48.7%,61.3% 48.8%,60.2% 48.2%,58.8% 48.2%,57.1% 48.55%,55.6% 48.4%,54.1% 48.9%,49% 48.8%,42% 49.5%,0 50%)}
 .sun{position:absolute;will-change:transform;left:57.16%;top:44.3%;width:26%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
   background:radial-gradient(circle,#fffef6 0 6.6%,#fff6c4e6 8.4%,#ffe07a99 14%,#ffce5a4d 27%,#ffc04a1f 45%,#ffb84000 70%);animation:sunset 44s ease-in-out infinite}
